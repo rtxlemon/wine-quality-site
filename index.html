@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wine Quality Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            margin: 50px auto;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkgreen;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Wine Quality Prediction</h1>
+
+    <div class="container">
+
+        <input id="f1" placeholder="Fixed Acidity">
+        <input id="f2" placeholder="Volatile Acidity">
+        <input id="f3" placeholder="Citric Acid">
+        <input id="f4" placeholder="Residual Sugar">
+        <input id="f5" placeholder="Chlorides">
+        <input id="f6" placeholder="Free Sulfur Dioxide">
+        <input id="f7" placeholder="Total Sulfur Dioxide">
+        <input id="f8" placeholder="Density">
+        <input id="f9" placeholder="pH">
+        <input id="f10" placeholder="Sulphates">
+        <input id="f11" placeholder="Alcohol">
+
+        <br><br>
+        <button onclick="predict()">Predict</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+        function predict() {
+            let features = [
+                parseFloat(document.getElementById("f1").value),
+                parseFloat(document.getElementById("f2").value),
+                parseFloat(document.getElementById("f3").value),
+                parseFloat(document.getElementById("f4").value),
+                parseFloat(document.getElementById("f5").value),
+                parseFloat(document.getElementById("f6").value),
+                parseFloat(document.getElementById("f7").value),
+                parseFloat(document.getElementById("f8").value),
+                parseFloat(document.getElementById("f9").value),
+                parseFloat(document.getElementById("f10").value),
+                parseFloat(document.getElementById("f11").value)
+            ];
+
+            fetch("http://127.0.0.1:5000/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ features: features })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById("result").innerText =
+                    "Predicted Quality: " + data.prediction;
+            });
+        }
+    </script>
+
+</body>
+</html>
